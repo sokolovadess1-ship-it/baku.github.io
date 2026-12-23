@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Азербайджан — путешествие, которое запомнится</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f4ee;
+    --bg-soft:#eef4f5;
+    --card:#dbe8ea;
+    --card-border:#a9cdd6;
+    --ink:#1f2a2e;
+    --ink-soft:#5b6b70;
+    --accent:#9c3d2e;
+    --accent-2:#c0563f;
+    --teal:#2f6f7a;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(31,42,46,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Montserrat',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(247,244,238,.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(31,42,46,.08);
+  }
+  .nav{
+    max-width:1240px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;font-size:14px}
+  .logo .mark{
+    width:34px;height:34px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;display:grid;place-items:center;font-weight:900;
+    transition:transform .7s cubic-bezier(.2,.8,.2,1);
+  }
+  .logo:hover .mark{transform:rotate(360deg)}
+  .menu{display:flex;gap:26px;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+  .menu a{position:relative;padding:6px 0;color:var(--ink-soft);transition:color .3s}
+  .menu a::after{
+    content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
+    background:var(--accent);transition:width .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .menu a:hover{color:var(--ink)}
+  .menu a:hover::after{width:100%}
+  .burger{display:none;background:none;border:0;font-size:22px;cursor:pointer}
+
+  /* ===== LAYOUT ===== */
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+  section{padding:72px 0}
+  .eyebrow{
+    font-size:11.5px;font-weight:700;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:14px;
+  }
+  h1,h2,h3{line-height:1.15;font-weight:800;letter-spacing:-.02em}
+  h1{font-size:clamp(34px,5vw,60px)}
+  h2{font-size:clamp(26px,3.4vw,40px)}
+  h3{font-size:19px;font-weight:700}
+  p.lead{color:var(--ink-soft);font-size:16px;max-width:620px;margin-top:16px}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    padding:86px 0 60px;
+    background:radial-gradient(1200px 600px at 80% -10%,#e3eef0 0%,transparent 60%),
+               radial-gradient(900px 500px at -10% 20%,#f3e7df 0%,transparent 55%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .hero h1 span{color:var(--accent)}
+  .hero-actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 26px;border-radius:999px;
+    font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    background:var(--ink);color:#fff;border:1px solid var(--ink);
+    transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,background .3s;
+  }
+  .btn:hover{transform:translateY(-3px) rotate(-1.5deg);box-shadow:0 16px 30px rgba(31,42,46,.22)}
+  .btn .arrow{transition:transform .4s}
+  .btn:hover .arrow{transform:translateX(5px)}
+
+  /* ===== PHOTO ===== */
+  .photo{
+    position:relative;
+    border-radius:var(--radius);
+    background:linear-gradient(160deg,#e8f1f2,#d3e4e7);
+    border:1px solid var(--card-border);
+    display:grid;place-items:center;
+    text-align:center;
+    color:#6b8085;
+    overflow:hidden;
+    min-height:180px;
+    transition:transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .6s,border-color .4s;
+    transform-style:preserve-3d;
+    will-change:transform;
+  }
+  .photo::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);
+    transform:translateX(-120%);
+    transition:transform 1.1s cubic-bezier(.2,.8,.2,1);
+    z-index:2;pointer-events:none;
+  }
+  .photo:hover::before{transform:translateX(120%)}
+  .photo:hover{
+    box-shadow:0 24px 50px rgba(47,111,122,.18);
+    border-color:var(--teal);
+  }
+  .photo .ph-text{position:relative;z-index:2;padding:18px}
+  .photo .ph-text strong{
+    display:block;font-size:11.5px;font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:#5f7a80;
+  }
+  .photo .ph-text span{font-size:12.5px;color:#8198a0;margin-top:6px;display:block}
+  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+  .photo:has(img) .ph-text{display:none}
+
+  .badge{
+    position:absolute;top:14px;left:14px;z-index:4;
+    width:36px;height:36px;border-radius:50%;
+    background:var(--accent);color:#fff;
+    display:grid;place-items:center;
+    font-size:13px;font-weight:800;
+    box-shadow:0 6px 16px rgba(156,61,46,.35);
+    transition:transform .6s cubic-bezier(.2,.8,.2,1);
+  }
+  .photo:hover .badge{transform:rotate(-360deg) scale(1.08)}
+
+  .hero-photo{min-height:420px;border-radius:26px}
+
+  /* ===== REASONS ===== */
+  .reasons-grid{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:36px;
+  }
+  .reason-card{min-height:190px}
+  .reason-label{
+    margin-top:12px;font-size:12.5px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ink);text-align:center;
+  }
+
+  /* ===== CONTRASTS ===== */
+  .contrast{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+  .contrast .photo{min-height:340px}
+
+  /* ===== CITY ===== */
+  .city-hero{min-height:420px;margin-top:32px}
+  .city-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .city-grid .photo{min-height:200px}
+
+  /* ===== NATURE ===== */
+  .nature-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:32px}
+  .nature-grid .photo{min-height:460px}
+
+  /* ===== CUISINE ===== */
+  .cuisine{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+  .cuisine .photo{min-height:320px}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .chip{
+    padding:9px 16px;border-radius:999px;border:1px solid var(--card-border);
+    background:#fff;font-size:12.5px;font-weight:600;color:var(--ink-soft);
+    transition:background .3s,color .3s,border-color .3s;
+  }
+  .chip:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+  /* ===== FINAL ===== */
+  .final{
+    position:relative;border-radius:28px;overflow:hidden;
+    background:linear-gradient(140deg,#1f2a2e,#2f4a50);
+    color:#fff;padding:56px;margin:40px 0 20px;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;
+  }
+  .final h2{color:#fff}
+  .final p{color:#c6d5d8;margin-top:16px;max-width:520px}
+  .final .photo{min-height:280px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+  .final .photo .ph-text strong{color:#dce8ea}
+  .final .photo .ph-text span{color:#9fb6ba}
+
+  /* ===== FOOTER ===== */
+  footer{border-top:1px solid rgba(31,42,46,.1);padding:56px 0 40px;margin-top:20px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+  .foot-grid h4{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:700}
+  .foot-grid p,.foot-grid a{font-size:14px;color:var(--ink-soft);display:block;margin-bottom:8px;transition:color .3s,transform .3s}
+  .foot-grid a:hover{color:var(--ink);transform:translateX(4px)}
+  .foot-bottom{
+    margin-top:36px;padding-top:22px;border-top:1px solid rgba(31,42,46,.08);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-size:12px;color:#8a9a9f;letter-spacing:.05em;
+  }
+
+  /* ===== REVEAL ===== */
+  .reveal{opacity:0;transform:translateY(36px) rotateX(6deg);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:translateY(0) rotateX(0)}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:980px){
+    .hero-grid,.contrast,.cuisine,.final{grid-template-columns:1fr}
+    .reasons-grid{grid-template-columns:repeat(2,1fr)}
+    .city-grid{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    .burger{display:block}
+    .final{padding:36px}
+  }
+  @media(max-width:600px){
+    .reasons-grid,.city-grid,.foot-grid{grid-template-columns:1fr}
+    section{padding:52px 0}
+    .hero{padding:56px 0 40px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="nav">
+    <a href="#top" class="logo"><span class="mark">A</span> АЗЕРБАЙДЖАН</a>
+    <nav class="menu">
+      <a href="#about">О стране</a>
+      <a href="#baku">Баку</a>
+      <a href="#nature">Природа</a>
+      <a href="#cuisine">Кухня</a>
+      <a href="#culture">Культура</a>
+    </nav>
+    <button class="burger" aria-label="Меню">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <div class="eyebrow">Путешествие, которое запомнится</div>
+        <h1>Почему стоит посетить <span>Азербайджан?</span></h1>
+        <p class="lead">
+          Древние традиции, современный город и природа удивительной красоты.
+          Здесь Каспийское море встречается с Кавказскими горами, а старинные
+          улочки — со стеклянными небоскрёбами. Азербайджан удивляет с первого
+          шага и остаётся в памяти надолго.
+        </p>
+        <div class="hero-actions">
+          <a href="#about" class="btn">Открыть страну <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <!-- ФОТО 1 -->
+      <div class="photo hero-photo reveal" data-photo="1">
+        <span class="badge">1</span>
+        <img src="photo-1.jpg" alt="Панорама Баку">
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 ПРИЧИН -->
+  <section id="about">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">01 / Вдохновение</div>
+        <h2>Пять причин приехать</h2>
+        <p class="lead">
+          Азербайджан — страна контрастов, где каждый найдёт своё: тёплое
+          гостеприимство, выразительную архитектуру, богатую гастрономию,
+          живую природу и традиции, которым тысячи лет.
+        </p>
+      </div>
+
+      <div class="reasons-grid">
+        <div>
+          <div class="photo reason-card reveal" data-photo="2">
+            <span class="badge">2</span>
+            <img src="photo-2.jpg" alt="Гостеприимство">
+          </div>
+          <div class="reason-label">Гостеприимство</div>
+        </div>
+        <div>
+          <div class="photo reason-card reveal" data-photo="3">
+            <span class="badge">3</span>
+            <img src="photo-3.jpg" alt="Архитектура">
+          </div>
+          <div class="reason-label">Архитектура</div>
+        </div>
+        <div>
+          <div class="photo reason-card reveal" data-photo="4">
+            <span class="badge">4</span>
+            <img src="photo-4.jpg" alt="Гастрономия">
+          </div>
+          <div class="reason-label">Гастрономия</div>
+        </div>
+        <div>
+          <div class="photo reason-card reveal" data-photo="5">
+            <span class="badge">5</span>
+            <img src="photo-5.jpg" alt="Природа">
+          </div>
+          <div class="reason-label">Природа</div>
+        </div>
+        <div>
+          <div class="photo reason-card reveal" data-photo="6">
+            <span class="badge">6</span>
+            <img src="photo-6.jpg" alt="Традиции">
+          </div>
+          <div class="reason-label">Традиции</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СТРАНА КОНТРАСТОВ -->
+  <section style="background:var(--bg-soft)">
+    <div class="wrap contrast">
+      <div class="photo reveal" data-photo="7">
+        <span class="badge">7</span>
+        <img src="photo-7.jpg" alt="Улицы Баку">
+      </div>
+      <div class="reveal">
+        <div class="eyebrow">Страна контрастов</div>
+        <h2>От Каспийского моря<br>до Кавказских гор</h2>
+        <p class="lead">
+          Здесь легко совместить прогулки по старинным улочкам, знакомство с
+          культурой и отдых на природе. Утром — крепостные стены Ичери-шехер,
+          днём — современные музеи и набережная, вечером — горные панорамы и
+          ароматный чай с чабрецом.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- БАКУ -->
+  <section id="baku">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">02 / Город</div>
+        <h2>Баку — город контрастов</h2>
+        <p class="lead">
+          Исторические улочки, современная архитектура и Каспийское море.
+          Баку — столица, где древность и футуризм живут на соседних улицах.
+        </p>
+      </div>
+
+      <div class="photo city-hero reveal" data-photo="8">
+        <span class="badge">8</span>
+        <img src="photo-8.jpg" alt="Панорама города">
+      </div>
+
+      <div class="city-grid">
+        <div class="photo reveal" data-photo="9">
+          <span class="badge">9</span>
+          <img src="photo-9.jpg" alt="Старый город">
+        </div>
+        <div class="photo reveal" data-photo="10">
+          <span class="badge">10</span>
+          <img src="photo-10.jpg" alt="Центр Гейдара Алиева">
+        </div>
+        <div class="photo reveal" data-photo="11">
+          <span class="badge">11</span>
+          <img src="photo-11.jpg" alt="Пламенные башни">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРИРОДА -->
+  <section id="nature" style="background:var(--bg-soft)">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">03 / За пределами города</div>
+        <h2>Природа и необычные маршруты</h2>
+        <p class="lead">
+          Горы, озёра, национальные парки и удивительные ландшафты. За
+          пределами Баку начинается другая страна — тихая, зелёная и очень
+          разная.
+        </p>
+      </div>
+
+      <div class="nature-grid">
+        <div class="photo reveal" data-photo="12">
+          <span class="badge">12</span>
+          <img src="photo-12.jpg" alt="Кавказские горы">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КУХНЯ -->
+  <section id="cuisine">
+    <div class="wrap cuisine">
+      <div class="reveal">
+        <div class="eyebrow">04 / Вкус и культура</div>
+        <h2>Попробуйте Азербайджан</h2>
+        <p class="lead">
+          Плов, долма и ароматный чай — знакомство со страной начинается и за
+          общим столом. Кухня здесь щедрая: шашлык, кутабы, пити и, конечно,
+          чай с вареньем из белой черешни.
+        </p>
+        <div class="chips">
+          <span class="chip">Плов</span>
+          <span class="chip">Долма</span>
+          <span class="chip">Кутабы</span>
+          <span class="chip">Пити</span>
+          <span class="chip">Чай</span>
+        </div>
+      </div>
+
+      <div class="photo reveal" data-photo="14">
+        <span class="badge">14</span>
+        <img src="photo-13.jpg" alt="Кухня и традиции">
+      </div>
+    </div>
+  </section>
+
+  <!-- ФИНАЛ -->
+  <section id="culture">
+    <div class="wrap">
+      <div class="final reveal">
+        <div>
+          <h2>Откройте для себя Азербайджан</h2>
+          <p>
+            Страна ярких вкусов, красивых маршрутов и впечатлений, которые
+            остаются надолго. Планируйте поездку, чтобы убедиться в этом!
+          </p>
+        </div>
+
+        <!-- ФОТО 15 — пока плейсхолдер -->
+        <div class="photo reveal" data-photo="15">
+          <span class="badge" style="background:#c0563f">15</span>
+          <div class="ph-text"><strong>Место для фото</strong><span>Баку на закате</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px"><span class="mark">A</span> АЗЕРБАЙДЖАН</div>
+        <p>Место, которое хочется увидеть своими глазами. Страна контрастов, вкусов и гостеприимства.</p>
+      </div>
+      <div>
+        <h4>Город</h4>
+        <a href="#baku">Узнайте Баку</a>
+      </div>
+      <div>
+        <h4>Природа</h4>
+        <a href="#nature">Откройте маршруты</a>
+      </div>
+      <div>
+        <h4>Вкусы</h4>
+        <a href="#cuisine">Попробуйте местное</a>
+      </div>
+    </div>
+    <div class="foot-grid" style="margin-top:32px">
+      <div>
+        <h4>Навигация</h4>
+        <p>О стране • Баку • Природа • Кухня • Культура</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 Азербайджан. Путешествие, которое запомнится.</span>
+      <span>Шрифт Montserrat · Все заголовки, меню и кнопки на русском языке.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = (i % 5) * 70 + 'ms';
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  const cards = document.querySelectorAll('.photo');
+  cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform =
+        `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px) scale(1.015)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  const burger = document.querySelector('.burger');
+  const menu = document.querySelector('.menu');
+  burger.addEventListener('click', () => {
+    const open = menu.style.display === 'flex';
+    menu.style.display = open ? 'none' : 'flex';
+    if (!open) {
+      menu.style.position = 'absolute';
+      menu.style.top = '64px';
+      menu.style.left = '0';
+      menu.style.right = '0';
+      menu.style.background = 'rgba(247,244,238,.97)';
+      menu.style.flexDirection = 'column';
+      menu.style.padding = '20px 24px';
+      menu.style.gap = '14px';
+    }
+  });
+</script>
+
+</body>
+</html>
